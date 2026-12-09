@@ -7,3 +7,6 @@ Format: `YYYY-MM-DD: <who>: <lesson as a rule>`
 - 2026-12-08: Willem: Keep on-screen UI and graphics minimal and easy to navigate. Only what's needed.
 - 2026-12-09: Research: Higgsfield plugin generators (3D model, character animation, image, video) spend credits silently, and the balance only updates when the job finishes. Build with bpy/primitives; check the balance before and after any Higgsfield call.
 - 2026-12-09: Research: Seedance copies previz body motion too closely. For character shots, tell it to use the reference only for camera and positions and to treat 3D figures as placeholders.
+- 2026-12-09: Research (Thomas Lundström): Don't render to review. Open the sequence and let Willem press Space, and take notes by frame range. Edit in place; never rebuild.
+- 2026-12-09: Research: Proxy shapes get copied by AI passes (low-poly flowers became diamonds). Model correct silhouettes.
+- 2026-12-09: Research: Sections for AI generation must be whole seconds matching the generator's options, ending on a cut.

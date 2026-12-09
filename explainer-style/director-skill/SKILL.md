@@ -14,11 +14,21 @@ Read these references before your first shot of a session:
 - `references/camera-and-transitions.md`: every camera move and transition, and **when** to use each
 - `references/shot-spec.md`: the exact shot-spec format you must fill in, plus worked examples
 - `references/blender-recipes.md`: bpy code for each motion (easing, squash/stretch, arcs, camera rigs, flashes, callouts)
-- `references/blender-claude-workflow.md`: MCP setup options, the scene-build prompt template, credit safety, and **Route A (Blender final, default) vs Route B (Blender previz → Seedance 2.5)**
+- `references/blender-claude-workflow.md`: MCP setup options, **§10 lessons from a $32 AI commercial (intake, frame-number feedback, blockout fidelity, clay-still refs, whole-second sections, error triage, HyperFrames motion graphics, audio stems)**,, the scene-build prompt template, credit safety, and **Route A (Blender final, default) vs Route B (Blender previz → Seedance 2.5)**
 
 ---
 
 ## Workflow (always in this order)
+
+### Step 0: Intake (ask before building anything)
+Willem brings his own rough concept (he brainstorms 15–30 min first). Then ask, all at once:
+1. **Style/look:** reference videos or images, colour palette, realism level.
+2. **Camera language:** handheld feel or locked and smooth? Which signature moves? Which lenses (wide 24–28 mm, normal 35–50 mm, tele 85 mm+)?
+3. **Pacing:** total length, shot length, where the big beats are.
+4. **Route:** A (Blender final) or B (previz → Seedance), and the credit budget.
+5. **Must-show objects/UI** and any real screen recordings to use.
+
+Then build the concept **piece by piece together** (Willem directs; Claude is the crew). A messy concept with no style, camera or lens info is the #1 cause of a bad first blockout.
 
 ### Step 1: Break the script into beats
 Split the voiceover into sentences. Tag each with **one intent**:
@@ -60,6 +70,9 @@ Every spec also gets a `route:` line: **A** (Blender final, free; the default) o
 Name everything (`Phone`, `Monitor_L`, `Hand_R`, `cam_phone_pushin`, `callout_phone`) so every spec line maps to an object.
 
 Build with **Blender primitives and bpy code only**. Never call Higgsfield generator tools (3D model, character animation, image, video) without Willem's approval, because they spend credits. Refinement prompts must say what to **preserve** (path, timing, camera progression) and change only one thing.
+
+### Step 4b: Hand the sequence to Willem for review (no render)
+Bind the cameras to shot markers, set the frame range, save, and tell Willem to press **Space** in Blender. Ask for notes **by frame range** ("F685–F697: …"), shot by shot from the start. Apply the notes **in place**: preserve everything not mentioned, never rebuild. Proxy shapes must already have the right silhouette (no low-poly diamonds for organic things), because AI passes copy what they see.
 
 ### Step 5: Review like an animator, then fix the worst 3
 1. Render a fast preview (Eevee or viewport render) and make a **contact sheet at 4 fps** of each shot, plus a **frame-by-frame strip** of each key action.

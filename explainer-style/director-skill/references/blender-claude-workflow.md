@@ -100,3 +100,55 @@ Ask Claude to **write the Seedance prompt** from the shot specs plus the referen
 
 ## 9. Where this slots into the Director workflow
 In SKILL.md Step 3 (shot specs), every shot gets a `route: A | B` line. For Route B shots, the spec also lists `look_refs:` (images and their roles) and a `seedance_prompt:` that Claude writes after the previz is approved. Route B is never run without Willem's go-ahead and a stated credit cost.
+
+---
+
+## 10. Improvements from Thomas Lundström, "Claude + Blender Is The Best Way To Make AI Commercials"
+*[YouTube, Nov 20, 2026](https://www.youtube.com/watch?v=jc0Qh09Qrlo), 283K views. Sponsored by Artlist. A 47 s headphone ad made from **one Blender blockout plus 3 Seedance generations, for about $32**. His free "blockout skill", "image prompt helper" and "shortlist director" skills sit behind a Skool sign-up and weren't read; the lessons below come from the video transcript.*
+
+### 10.1 Concept before Blender (his biggest lesson)
+- **15–30 min of your own brainstorm first** (speak it with dictation), then **build it out with Claude piece by piece**, like talking to a creative director. Don't hand the whole creative job to Claude. Concept to a 31-shot list took him 45–60 min.
+- **Mistake #1:** his first blockout was "kind of terrible" because the concept was messy and he **didn't specify style, camera movement or lenses**. Hence his skill **asks about camera motion, lenses and style first**. → Our rule: the **Intake questions** in SKILL.md Step 0.
+- You are the **director**; Claude is the **film crew** placing cameras, characters and locations.
+
+### 10.2 Reviewing the blockout: don't render, scrub
+- **Claude doesn't render the sequence every time.** It **opens the .blend at the right frame range with the right cameras bound**, and Willem presses **Space** to play it in Blender. Faster, and no wasted renders.
+- **Give feedback by exact frame numbers** read off the Blender timeline: "between frames 685 and 697, slow the push-in and keep the phone centred." Claude must accept and use frame-range notes.
+- **Review shot by shot from the start.** He cut beats that felt too fast and changed camera angles "so it's easier for the viewer to follow". Example: the opening close-up became a **wide establishing shot that moves quickly down to the computer**, because "we need an establishing shot of where we are."
+- **Keep the sequence alive:** you can always go back and change one detail while everything else stays the same. So **never rebuild; always edit in place** (say what to preserve).
+
+### 10.3 Blockout fidelity: the AI copies what it sees
+- In section 2, **the flowers came out as weird diamond shapes in the AI video, exactly as they looked in the blockout.** The fix was in Blender, not in the prompt.
+- Rule: **proxy shapes must already have the right silhouette.** Use enough segments for round things (spheres and cylinders ≥ 24–32 segments, Subdivision Surface on organic forms), rough but correct proportions, and no low-poly "crystal" stand-ins for flowers, leaves, faces or food.
+
+### 10.4 Location references that match the blockout
+- Have **Claude render grayscale clay stills from the Blender shot cameras** (recipe 17 in `blender-recipes.md`), then turn them photoreal with an image model (he used Seedream 5.5). The look reference then matches the blockout's layout and angle exactly.
+- In prompts for interiors, say the space should **"feel lived in"**, and name a real camera plus "professional commercial style". Otherwise rooms look stale.
+- Make **state variants** when the story needs them (a clean room and a destroyed room, outside, a neighbour's room). Characters: a full character sheet for the lead, simple sheets for side characters.
+- **Give every asset a clear name** and reuse the exact names in the video prompt so the tags auto-match.
+
+### 10.5 Splitting long sequences for generation
+- Generators cap duration, so split the blockout into sections, and **each section must be a whole number of seconds that the generator offers** (13 s, not 13.5 s). Claude places the split on a cut and sets each section's frame range to `seconds × fps` exactly (recipe 18).
+- Set the generation duration to exactly the section length.
+
+### 10.6 The video prompt
+- Use a **shot-list director** style prompt: overall style, character and location details, **each shot exactly as it plays in the Blender sequence**, plus a dedicated section telling the model **how to use the Blender video** (motion blueprint only; see §8).
+- **Always draft first** (Seedance 2.5 draft mode), then 1080p.
+
+### 10.7 Error triage after the draft (fix at the right layer)
+| Symptom in the draft | Layer to fix | Example from the video |
+|---|---|---|
+| Extra or missing objects | **Prompt** | two computer mice instead of one → state "one mouse" |
+| Background is grey or blank | **Asset**: the location ref is missing for that shot | the drummer upstairs inherited the grey character-sheet background → make a location ref |
+| Scene feels empty or static | **Asset** | leaves not blowing → edit the location image to have more leaves |
+| Wrong shapes or odd forms | **Blender blockout** | diamond-shaped flowers → remodel the proxies |
+| Angle drift, stray elements | Regenerate, or **cut it in the edit** | leaves blowing inside the window → cut that part |
+
+### 10.8 Finishing
+- **Motion graphics last, made by Claude with [HyperFrames](https://github.com/heygen-com/hyperframes)** (free, HeyGen's HTML-to-video tool) once the edit is locked: e.g. an "Apple Liquid Glass" notification and a smooth end-text animation. Keep motion graphics **out** of the AI generation so they stay crisp and editable. *(For our desk shots, callouts and numbers are also done in the edit layer; see recipe 12.)*
+- **Audio:** mute the generator's default music (Seedance tends to add the same piano). Use **Ultimate Vocal Remover** (free) to split stems and keep only the useful SFX or vocal reactions. Add stock music and SFX.
+- **A little film grain** on the final to soften the look.
+- **Client or Willem approval gate before spending credits:** show the blockout plus the assets first and get feedback, then generate.
+
+### 10.9 Cost reference
+4 draft generations plus 3 full 1080p generations in Seedance 2.5 came to **about $32** (on Artlist; images were included in the yearly plan).

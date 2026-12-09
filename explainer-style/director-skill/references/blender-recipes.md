@@ -312,3 +312,54 @@ except AttributeError:
 scene.cycles.use_fast_gi = True           # fast GI approximation: big speed-up, especially outdoors
 scene.render.use_persistent_data = True   # keep the scene cached between frames of an animation (watch VRAM)
 ```
+
+## 17. Grey "clay" stills from each shot camera (for look references and quick reviews)
+```python
+def clay_stills(markers=None, out='//refs/clay/', res=(1080, 1920)):
+    """Render one grayscale clay still per shot (timeline marker with a bound camera) using Workbench."""
+    prev = scene.render.engine
+    scene.render.engine = 'BLENDER_WORKBENCH'
+    sh = scene.display.shading
+    sh.light = 'STUDIO'; sh.color_type = 'SINGLE'; sh.single_color = (0.8, 0.8, 0.8)
+    sh.show_shadows = True; sh.show_cavity = True
+    scene.render.resolution_x, scene.render.resolution_y = res
+    for m in (markers or scene.timeline_markers):
+        if not m.camera:
+            continue
+        scene.frame_set(m.frame + 2)          # a couple of frames after the cut
+        scene.camera = m.camera
+        scene.render.filepath = bpy.path.abspath(f"{out}{m.name}_{m.camera.name}.png")
+        bpy.ops.render.render(write_still=True)
+    scene.render.engine = prev
+```
+
+## 18. Open the sequence for review (no render) and split it into whole-second sections
+```python
+def bind_shot(name, frame, cam_name):
+    m = scene.timeline_markers.get(name) or scene.timeline_markers.new(name, frame=frame)
+    m.frame = frame; m.camera = bpy.data.objects[cam_name]
+
+def review_setup(start, end):
+    """Set the range so Willem can press Space and watch the cut; cameras switch at the markers."""
+    scene.frame_start, scene.frame_end = start, end
+    scene.frame_set(start)
+    bpy.ops.wm.save_mainfile()               # Willem opens the .blend (or it's already open via MCP) and presses Space
+
+def split_sections(total_frames, fps, allowed_secs=(5, 8, 10, 13, 15), cut_frames=()):
+    """Plan sections whose lengths are whole seconds the generator allows, preferring to end on existing cuts."""
+    sections, start = [], 0
+    while start < total_frames:
+        best = None
+        for s in sorted(allowed_secs, reverse=True):
+            end = start + s * fps
+            if end > total_frames:
+                continue
+            on_cut = any(abs(end - c) <= 2 for c in cut_frames) or end == total_frames
+            if on_cut:
+                best = (start, end, s); break
+            best = best or (start, end, s)
+        if not best:                         # remainder shorter than the shortest option → pad or trim in the edit
+            best = (start, total_frames, round((total_frames - start) / fps, 2))
+        sections.append(best); start = best[1]
+    return sections   # e.g. [(0, 390, 13), (390, 690, 10), ...]; check each ends on a cut, then render each range
+```
