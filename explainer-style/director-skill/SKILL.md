@@ -14,6 +14,7 @@ Read these references before your first shot of a session:
 - `references/camera-and-transitions.md`: every camera move and transition, and **when** to use each
 - `references/shot-spec.md`: the exact shot-spec format you must fill in, plus worked examples
 - `references/blender-recipes.md`: bpy code for each motion (easing, squash/stretch, arcs, camera rigs, flashes, callouts)
+- `references/blender-claude-workflow.md`: MCP setup options, the scene-build prompt template, credit safety, and **Route A (Blender final, default) vs Route B (Blender previz → Seedance 2.5)**
 
 ---
 
@@ -49,12 +50,16 @@ Use the exact format in `references/shot-spec.md`. No shot gets built without a 
 4. **Settle**: comes to rest over a set number of frames
 5. **Hold**: stays still long enough to read (≥ 10 f; ≥ 15 f for a key moment)
 
+Every spec also gets a `route:` line: **A** (Blender final, free; the default) or **B** (Blender previz → Seedance 2.5; only with Willem's OK and a stated credit cost). See `blender-claude-workflow.md`.
+
 ### Step 4: Build in Blender (via the Blender MCP), in 3 passes
 1. **Layout:** objects, scale, camera framing for every shot. Take a viewport screenshot (look tool) and check framing against the spec.
 2. **Motion:** keyframes from the spec, easing and F-curves (see `blender-recipes.md`). Check by scrubbing key frames with screenshots.
 3. **Look:** materials, lighting (key + rim + one accent), DOF, motion blur, graphics.
 
 Name everything (`Phone`, `Monitor_L`, `Hand_R`, `cam_phone_pushin`, `callout_phone`) so every spec line maps to an object.
+
+Build with **Blender primitives and bpy code only**. Never call Higgsfield generator tools (3D model, character animation, image, video) without Willem's approval, because they spend credits. Refinement prompts must say what to **preserve** (path, timing, camera progression) and change only one thing.
 
 ### Step 5: Review like an animator, then fix the worst 3
 1. Render a fast preview (Eevee or viewport render) and make a **contact sheet at 4 fps** of each shot, plus a **frame-by-frame strip** of each key action.

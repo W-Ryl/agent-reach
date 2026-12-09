@@ -5,3 +5,5 @@ Format: `YYYY-MM-DD: <who>: <lesson as a rule>`
 - 2026-12-08: Willem: Directions must be frame-exact for every scene, down to the stretch amounts and the order of motions. No vague descriptions.
 - 2026-12-08: Willem: Prefer 3D in Blender over flat 2D/2.5D. Use paid Higgsfield generation only when Blender can't do it.
 - 2026-12-08: Willem: Keep on-screen UI and graphics minimal and easy to navigate. Only what's needed.
+- 2026-12-09: Research: Higgsfield plugin generators (3D model, character animation, image, video) spend credits silently, and the balance only updates when the job finishes. Build with bpy/primitives; check the balance before and after any Higgsfield call.
+- 2026-12-09: Research: Seedance copies previz body motion too closely. For character shots, tell it to use the reference only for camera and positions and to treat 3D figures as placeholders.
