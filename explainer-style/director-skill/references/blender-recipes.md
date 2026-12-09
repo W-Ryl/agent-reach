@@ -289,3 +289,26 @@ Read the sheets and score against the SKILL.md checklist. Fix the 3 worst proble
 ffmpeg -i A.mp4 -i B.mp4 -filter_complex "[0][1]xfade=transition=fadewhite:duration=0.23:offset=<A_len-0.12>" out.mp4
 ```
 For whips: render the motion blur in Blender (camera rotation 40–90° over 4–6 f), then hard-cut inside the blurred frame.
+
+## 16. Fast Cycles renders for hero shots (from the "150× faster render" short)
+Eevee stays the default. When a shot needs Cycles (glass, real GI), use these settings:
+```python
+scene.render.engine = 'CYCLES'
+scene.cycles.device = 'GPU'
+prefs = bpy.context.preferences.addons['cycles'].preferences
+prefs.compute_device_type = 'OPTIX'      # NVIDIA RTX; use 'METAL' on Apple Silicon, 'HIP' on AMD, 'CUDA' for older NVIDIA
+prefs.get_devices()
+for d in prefs.devices:
+    d.use = True
+scene.cycles.samples = 256                # 200–300 is enough with a denoiser (the short used 1024)
+scene.cycles.use_adaptive_sampling = True
+scene.cycles.adaptive_threshold = 0.03    # noise threshold 0.03–0.05 instead of the 0.01 default
+scene.cycles.use_denoising = True
+scene.cycles.denoiser = 'OPTIX'           # or 'OPENIMAGEDENOISE' (works on any GPU/CPU)
+try:
+    scene.cycles.denoising_use_gpu = True # Blender 4.1+
+except AttributeError:
+    pass
+scene.cycles.use_fast_gi = True           # fast GI approximation: big speed-up, especially outdoors
+scene.render.use_persistent_data = True   # keep the scene cached between frames of an animation (watch VRAM)
+```
