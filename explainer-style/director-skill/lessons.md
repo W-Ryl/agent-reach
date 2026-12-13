@@ -10,3 +10,4 @@ Format: `YYYY-MM-DD: <who>: <lesson as a rule>`
 - 2026-12-09: Research (Thomas Lundström): Don't render to review. Open the sequence and let Willem press Space, and take notes by frame range. Edit in place; never rebuild.
 - 2026-12-09: Research: Proxy shapes get copied by AI passes (low-poly flowers became diamonds). Model correct silhouettes.
 - 2026-12-09: Research: Sections for AI generation must be whole seconds matching the generator's options, ending on a cut.
+- 2026-12-13: Research (@artem.novitckii): Claude can't hear. A sound picked by file name is often tasteless. Rank the candidates with Earshot. A sound 12 f late reads as wrong: put the peak on the contact frame.

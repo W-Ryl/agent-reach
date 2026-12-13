@@ -15,6 +15,7 @@ Read these references before your first shot of a session:
 - `references/shot-spec.md`: the exact shot-spec format you must fill in, plus worked examples
 - `references/blender-recipes.md`: bpy code for each motion (easing, squash/stretch, arcs, camera rigs, flashes, callouts)
 - `references/blender-claude-workflow.md`: MCP setup options, **§10 lessons from a $32 AI commercial (intake, frame-number feedback, blockout fidelity, clay-still refs, whole-second sections, error triage, HyperFrames motion graphics, audio stems)**,, the scene-build prompt template, credit safety, and **Route A (Blender final, default) vs Route B (Blender previz → Seedance 2.5)**
+- `references/sound-design.md`: **the sound pass**. Export `sfx:` markers from Blender as a cue list, pull candidates from Openverse, rank them with **Earshot** (Claude can't hear: never pick by file name), then place and duck them with **Real SFX**. The sound's peak lands on the contact frame (±1 f).
 
 ---
 
@@ -90,7 +91,7 @@ Bind the cameras to shot markers, set the frame range, save, and tell Willem to 
 - [ ] **Camera moves are motivated:** each move matches an intent (see the camera table), and there's no random drift.
 - [ ] **Text is readable:** on screen for ≥ (words × 7) + 15 frames, and never over busy detail.
 - [ ] **Cut on the word;** transitions ≤ 12 frames (except time-passage dissolves).
-- [ ] **Sound only for physical events** (click on press, whoosh on a fast move, tick on a counter, low hit on the key word).
+- [ ] **Sound only for physical events** (click on press, whoosh on a fast move, tick on a counter, low hit on the key word). Each sound is ranked with Earshot, its **peak** sits on the event frame (±1 f), it ducks under the voice, and a separate SFX stem is saved (see `references/sound-design.md`).
 - [ ] **Bookend:** the last shot rhymes with the first.
 
 ### Step 6: Log lessons
